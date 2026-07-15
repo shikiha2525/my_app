@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>確率計算アプリ</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        input { width: 80px; padding: 5px; }
+        button { padding: 5px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>確率計算器</h2>
+    <p>事象が起こる数: <input type="number" id="success"> / 全体の数: <input type="number" id="total"></p>
+    <button onclick="calculate()">計算する</button>
+    <h3>結果: <span id="result">-</span> %</h3>
+
+    <script>
+        function calculate() {
+            const s = document.getElementById('success').value;
+            const t = document.getElementById('total').value;
+            if (t > 0) {
+                const prob = (s / t) * 100;
+                document.getElementById('result').innerText = prob.toFixed(2);
+            }
+        }
+    </script>
+</body>
+</html>
